@@ -1,13 +1,16 @@
+--CREATE DATABASE bdPluvia;
+
 CREATE TABLE produtor (
-    id_produtor INT SERIAL PRIMARY KEY,
+    id_produtor SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     num_tel VARCHAR(15) NOT NULL
 );
 
+-- Tabela: PROPRIEDADE
 CREATE TABLE propriedade (
-    id_propriedade INT SERIAL PRIMARY KEY,
+    id_propriedade SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     municipio VARCHAR(100) NOT NULL,
     estado VARCHAR(2) NOT NULL,
@@ -23,16 +26,20 @@ CREATE TABLE propriedade (
 
     CONSTRAINT chk_latitude
         CHECK (latitude BETWEEN -90 AND 90),
+
     CONSTRAINT chk_longitude
         CHECK (longitude BETWEEN -180 AND 180),
+
     CONSTRAINT chk_area_total
         CHECK (area_total_hectares > 0),
+
     CONSTRAINT chk_modulo_fiscal
         CHECK (modulo_fiscal_hectares > 0)
 );
 
+-- Tabela: CULTURA
 CREATE TABLE cultura (
-    id_cultura INT SERIAL PRIMARY KEY,
+    id_cultura SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL UNIQUE,
     kc_referencia DECIMAL(4,2) NOT NULL,
 
@@ -40,8 +47,9 @@ CREATE TABLE cultura (
         CHECK (kc_referencia > 0)
 );
 
+-- Tabela: PLANTACAO
 CREATE TABLE plantacao (
-    id_plantacao INT SERIAL PRIMARY KEY,
+    id_plantacao SERIAL PRIMARY KEY,
     area_ocupada_hectares DECIMAL(10,2) NOT NULL,
     id_propriedade INT NOT NULL,
     id_cultura INT NOT NULL,
@@ -58,8 +66,9 @@ CREATE TABLE plantacao (
         CHECK (area_ocupada_hectares > 0)
 );
 
+-- Tabela: HISTORICO_CLIMATICO
 CREATE TABLE historico_climatico (
-    id_historico BIGINT AUTO_IN PRIMARY KEY,
+    id_historico BIGSERIAL PRIMARY KEY,
     data_registro DATE NOT NULL,
     precipitacao_mm DECIMAL(8,2),
     temperatura_max DECIMAL(5,2),
@@ -76,8 +85,9 @@ CREATE TABLE historico_climatico (
         UNIQUE (id_propriedade, data_registro)
 );
 
+-- Tabela: CALCULO_HIDRICO
 CREATE TABLE calculo_hidrico (
-    id_calculo BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_calculo BIGSERIAL PRIMARY KEY,
     data_calculo TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     periodo_dias INT NOT NULL,
     deficit_mm DECIMAL(8,2) NOT NULL,
@@ -93,9 +103,13 @@ CREATE TABLE calculo_hidrico (
 
     CONSTRAINT chk_periodo_dias
         CHECK (periodo_dias > 0),
+
     CONSTRAINT chk_margem_seguranca
         CHECK (margem_seguranca >= 0),
+
     CONSTRAINT chk_coeficiente_chuva
-        CHECK (coeficiente_chuva_efetiva > 0
-               AND coeficiente_chuva_efetiva <= 1)
+        CHECK (
+            coeficiente_chuva_efetiva > 0
+            AND coeficiente_chuva_efetiva <= 1
+        )
 );
