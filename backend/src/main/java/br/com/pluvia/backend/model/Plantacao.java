@@ -11,7 +11,7 @@ public class Plantacao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_plantacao")
-    private Long id;
+    private Integer id;
 
     @Column(name = "area_ocupada_hectares", nullable = false)
     private BigDecimal area_ocupada_hectares;
@@ -37,7 +37,7 @@ public class Plantacao {
 
     // Getters e setters
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 

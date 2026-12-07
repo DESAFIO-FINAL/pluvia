@@ -1,8 +1,9 @@
-package br.com.pluvia.backend.model;
-import jakarta.persistence.*;
 
+package br.com.pluvia.backend.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Date;
 
 @Entity
 @Table(
@@ -10,38 +11,44 @@ import java.util.Date;
         schema = "clima",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uq_historico_propriedade_data",
                         columnNames = {"id_propriedade", "data_registro"}
                 )
         }
 )
 public class HistoricoClimatico {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_historico")
     private Long id;
 
     @Column(name = "data_registro", nullable = false)
-    private LocalDate data_registro;
-    private float precipitacao_mm;
-    private float temperatura_max;
-    private float temperatura_min;
-    private float et0;
-    private float umidade_solo;
+    private LocalDate dataRegistro;
 
-    @ManyToOne
+    @Column(name = "precipitacao_mm", precision = 8, scale = 2)
+    private BigDecimal precipitacaoMm;
+
+    @Column(name = "temperatura_max", precision = 5, scale = 2)
+    private BigDecimal temperaturaMax;
+
+    @Column(name = "temperatura_min", precision = 5, scale = 2)
+    private BigDecimal temperaturaMin;
+
+    @Column(name = "et0", precision = 6, scale = 2)
+    private BigDecimal et0;
+
+    @Column(name = "umidade_solo", precision = 6, scale = 2)
+    private BigDecimal umidadeSolo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_propriedade", nullable = false)
     private Propriedade propriedade;
 
-    public HistoricoClimatico() {}
-
-    public LocalDate getData_registro() {
-        return data_registro;
+    // Construtor vazio
+    public HistoricoClimatico() {
     }
 
-    public void setData_registro(LocalDate data_registro) {
-        this.data_registro = data_registro;
-    }
+    // Getters e Setters
 
     public Long getId() {
         return id;
@@ -51,44 +58,52 @@ public class HistoricoClimatico {
         this.id = id;
     }
 
-    public float getPrecipitacao_mm() {
-        return precipitacao_mm;
+    public LocalDate getDataRegistro() {
+        return dataRegistro;
     }
 
-    public void setPrecipitacao_mm(float precipitacao_mm) {
-        this.precipitacao_mm = precipitacao_mm;
+    public void setDataRegistro(LocalDate dataRegistro) {
+        this.dataRegistro = dataRegistro;
     }
 
-    public float getTemperatura_max() {
-        return temperatura_max;
+    public BigDecimal getPrecipitacaoMm() {
+        return precipitacaoMm;
     }
 
-    public void setTemperatura_max(float temperatura_max) {
-        this.temperatura_max = temperatura_max;
+    public void setPrecipitacaoMm(BigDecimal precipitacaoMm) {
+        this.precipitacaoMm = precipitacaoMm;
     }
 
-    public float getTemperatura_min() {
-        return temperatura_min;
+    public BigDecimal getTemperaturaMax() {
+        return temperaturaMax;
     }
 
-    public void setTemperatura_min(float temperatura_min) {
-        this.temperatura_min = temperatura_min;
+    public void setTemperaturaMax(BigDecimal temperaturaMax) {
+        this.temperaturaMax = temperaturaMax;
     }
 
-    public float getEt0() {
+    public BigDecimal getTemperaturaMin() {
+        return temperaturaMin;
+    }
+
+    public void setTemperaturaMin(BigDecimal temperaturaMin) {
+        this.temperaturaMin = temperaturaMin;
+    }
+
+    public BigDecimal getEt0() {
         return et0;
     }
 
-    public void setEt0(float et0) {
+    public void setEt0(BigDecimal et0) {
         this.et0 = et0;
     }
 
-    public float getUmidade_solo() {
-        return umidade_solo;
+    public BigDecimal getUmidadeSolo() {
+        return umidadeSolo;
     }
 
-    public void setUmidade_solo(float umidade_solo) {
-        this.umidade_solo = umidade_solo;
+    public void setUmidadeSolo(BigDecimal umidadeSolo) {
+        this.umidadeSolo = umidadeSolo;
     }
 
     public Propriedade getPropriedade() {
@@ -97,16 +112,5 @@ public class HistoricoClimatico {
 
     public void setPropriedade(Propriedade propriedade) {
         this.propriedade = propriedade;
-    }
-
-    public HistoricoClimatico(float precipitacao_mm, Long id, LocalDate data_registro, float temperatura_max, float temperatura_min, float et0, Propriedade propriedade, float umidade_solo) {
-        this.precipitacao_mm = precipitacao_mm;
-        this.id = id;
-        this.data_registro = data_registro;
-        this.temperatura_max = temperatura_max;
-        this.temperatura_min = temperatura_min;
-        this.et0 = et0;
-        this.propriedade = propriedade;
-        this.umidade_solo = umidade_solo;
     }
 }
