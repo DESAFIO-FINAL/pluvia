@@ -1,39 +1,37 @@
 package br.com.pluvia.backend.model;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Entity
+@Table(name = "cultura", schema = "cadastro")
 public class Cultura {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @Column(name = "id_cultura")
+    private Integer idCultura;
 
+    @Column(name = "nome", length = 100, nullable = false, unique = true)
     private String nome;
-    private float kc_referencia;
 
-    public Cultura() {
-    }
+    @Column(name = "kc_referencia", precision = 4, scale = 2, nullable = false)
+    private BigDecimal kcReferencia;
 
-    public Cultura(String nome, float kc_referencia) {
-        this.nome = nome;
-        this.kc_referencia = kc_referencia;
-    }
+    @OneToMany(mappedBy = "cultura", fetch = FetchType.LAZY)
+    private List<Plantacao> plantacoes = new ArrayList<>();
 
-    public String getNome() {
-        return nome;
-    }
+    public Cultura() {}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public float getKc_referencia() {
-        return kc_referencia;
-    }
-
-    public void setKc_referencia(float kc_referencia) {
-        this.kc_referencia = kc_referencia;
-    }
+    public Integer getIdCultura() { return idCultura; }
+    public void setIdCultura(Integer idCultura) { this.idCultura = idCultura; }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    public BigDecimal getKcReferencia() { return kcReferencia; }
+    public void setKcReferencia(BigDecimal kcReferencia) { this.kcReferencia = kcReferencia; }
+    public List<Plantacao> getPlantacoes() { return plantacoes; }
+    public void setPlantacoes(List<Plantacao> plantacoes) { this.plantacoes = plantacoes; }
 }

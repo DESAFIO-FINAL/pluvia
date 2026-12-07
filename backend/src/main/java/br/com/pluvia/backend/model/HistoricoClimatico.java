@@ -1,6 +1,7 @@
 package br.com.pluvia.backend.model;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -20,9 +21,8 @@ public class HistoricoClimatico {
     @Column(name = "id_historico")
     private Long id;
 
-    @Temporal(TemporalType.DATE)
     @Column(name = "data_registro", nullable = false)
-    private Date data_registro;
+    private LocalDate data_registro;
     private float precipitacao_mm;
     private float temperatura_max;
     private float temperatura_min;
@@ -35,11 +35,11 @@ public class HistoricoClimatico {
 
     public HistoricoClimatico() {}
 
-    public Date getData_registro() {
+    public LocalDate getData_registro() {
         return data_registro;
     }
 
-    public void setData_registro(Date data_registro) {
+    public void setData_registro(LocalDate data_registro) {
         this.data_registro = data_registro;
     }
 
@@ -99,7 +99,7 @@ public class HistoricoClimatico {
         this.propriedade = propriedade;
     }
 
-    public HistoricoClimatico(float precipitacao_mm, Long id, Date data_registro, float temperatura_max, float temperatura_min, float et0, Propriedade propriedade, float umidade_solo) {
+    public HistoricoClimatico(float precipitacao_mm, Long id, LocalDate data_registro, float temperatura_max, float temperatura_min, float et0, Propriedade propriedade, float umidade_solo) {
         this.precipitacao_mm = precipitacao_mm;
         this.id = id;
         this.data_registro = data_registro;

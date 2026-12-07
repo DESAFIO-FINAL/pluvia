@@ -1,9 +1,6 @@
 package br.com.pluvia.backend.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Propriedade {
@@ -19,6 +16,9 @@ public class Propriedade {
     private float longitude;
     private float area_total_hectares;
     private float modulo_fiscal_hectares;
+
+    @ManyToOne
+    @JoinColumn(name = "id_produtor")
     private Produtor produtor;
 
     public Propriedade() {

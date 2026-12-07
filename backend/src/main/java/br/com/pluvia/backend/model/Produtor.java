@@ -1,60 +1,46 @@
 package br.com.pluvia.backend.model;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "produtor", schema = "cadastro")
 public class Produtor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_produtor")
+    private Integer idProdutor;
 
+    @Column(name = "nome", length = 100, nullable = false)
     private String nome;
+
+    @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
+
+    @Column(name = "senha", length = 255, nullable = false)
     private String senha;
-    private String num_tel;
+
+    @Column(name = "num_tel", length = 15, nullable = false)
+    private String numTel;
+
+    @OneToMany(mappedBy = "produtor", fetch = FetchType.LAZY)
+    private List<Propriedade> propriedades = new ArrayList<>();
 
     public Produtor() {}
 
-    public Produtor(String nome, String email, String senha, String num_tel) {
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
-        this.num_tel = num_tel;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    public String getNum_tel() {
-        return num_tel;
-    }
-
-    public void setNum_tel(String num_tel) {
-        this.num_tel = num_tel;
-    }
-
+    public Integer getIdProdutor() { return idProdutor; }
+    public void setIdProdutor(Integer idProdutor) { this.idProdutor = idProdutor; }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getSenha() { return senha; }
+    public void setSenha(String senha) { this.senha = senha; }
+    public String getNumTel() { return numTel; }
+    public void setNumTel(String numTel) { this.numTel = numTel; }
+    public List<Propriedade> getPropriedades() { return propriedades; }
+    public void setPropriedades(List<Propriedade> propriedades) { this.propriedades = propriedades; }
 }
+
