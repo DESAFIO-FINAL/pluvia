@@ -64,4 +64,9 @@ public class Plantacao {
     public void setCultura(Cultura cultura) {
         this.cultura = cultura;
     }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 }
+

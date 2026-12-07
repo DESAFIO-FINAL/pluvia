@@ -12,7 +12,7 @@ public class CalculoHidrico {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_calculo")
-    private Long id;
+    private Integer id;
 
     @Column(name = "data_calculo", nullable = false)
     private LocalDateTime dataCalculo;
@@ -66,7 +66,7 @@ public class CalculoHidrico {
         this.plantacao = plantacao;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
