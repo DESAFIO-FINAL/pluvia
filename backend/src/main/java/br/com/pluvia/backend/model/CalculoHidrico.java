@@ -12,7 +12,7 @@ public class CalculoHidrico {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_calculo")
-    private Integer id;
+    private Long id;
 
     @Column(name = "data_calculo", nullable = false)
     private LocalDateTime dataCalculo;
@@ -40,7 +40,7 @@ public class CalculoHidrico {
             precision = 4, scale = 2)
     private BigDecimal coeficienteChuvaEfetiva;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_plantacao", nullable = false)
     private Plantacao plantacao;
 
@@ -66,8 +66,12 @@ public class CalculoHidrico {
         this.plantacao = plantacao;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public LocalDateTime getDataCalculo() {

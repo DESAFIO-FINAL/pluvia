@@ -24,15 +24,15 @@ public class HistoricoClimaticoService {
     }
 
     // Buscar por ID
-    public HistoricoClimatico buscarPorId(Integer id) {
+    public HistoricoClimatico buscarPorId(Long id) {
         return historicoClimaticoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Histórico climático não encontrado com o ID: " + id));
     }
 
-//    // Buscar histórico por propriedade e período (essencial para o cálculo hídrico)
-//    public List<HistoricoClimatico> buscarPorPropriedadeEPeriodo(Integer idPropriedade, LocalDate inicio, LocalDate fim) {
-//        return historicoClimaticoRepository.findByPropriedadeIdAndDataRegistroBetween(idPropriedade, inicio, fim);
-//    }
+    // Buscar histórico por propriedade e período
+    public List<HistoricoClimatico> buscarPorPropriedadeEPeriodo(Integer idPropriedade, LocalDate inicio, LocalDate fim) {
+        return historicoClimaticoRepository.findByPropriedadeIdPropriedadeAndDataRegistroBetween(idPropriedade, inicio, fim);
+    }
 
     // Salvar um novo registro climático
     @Transactional
@@ -42,7 +42,7 @@ public class HistoricoClimaticoService {
 
     // Atualizar um registro existente
     @Transactional
-    public HistoricoClimatico atualizar(Integer id, HistoricoClimatico historicoAtualizado) {
+    public HistoricoClimatico atualizar(Long id, HistoricoClimatico historicoAtualizado) {
         HistoricoClimatico historicoExistente = buscarPorId(id);
 
         historicoExistente.setDataRegistro(
@@ -78,7 +78,7 @@ public class HistoricoClimaticoService {
 
     // Deletar um registro
     @Transactional
-    public void deletar(Integer id) {
+    public void deletar(Long id) {
         HistoricoClimatico historico = buscarPorId(id);
         historicoClimaticoRepository.delete(historico);
     }

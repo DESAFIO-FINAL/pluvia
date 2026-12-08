@@ -1,42 +1,48 @@
 package br.com.pluvia.backend.controller;
-import java.util.List;
+
 import br.com.pluvia.backend.model.Produtor;
-import br.com.pluvia.backend.repository.ProdutorRepository;
+import br.com.pluvia.backend.service.ProdutorService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/produtores")
+@CrossOrigin(origins = "*")
 public class ProdutorController {
 
-    private final ProdutorRepository produtorRepository;
+    private final ProdutorService produtorService;
 
-    public ProdutorController(ProdutorRepository produtorRepository) {
-        this.produtorRepository = produtorRepository;
+    public ProdutorController(ProdutorService produtorService) {
+        this.produtorService = produtorService;
     }
 
     @GetMapping
-    public List<Produtor> listar(){
-        return produtorRepository.findAll();
+    public ResponseEntity<List<Produtor>> listar() {
+        return ResponseEntity.ok(produtorService.listarTodos());
     }
 
     @GetMapping("/{id}")
-    public Produtor buscarPorId(@PathVariable Integer id) {
-        return produtorRepository.findById(id).orElse(null);
+    public ResponseEntity<Produtor> buscarPorId(@PathVariable Integer id) {
+        return ResponseEntity.ok(produtorService.buscarPorId(id));
     }
 
     @PostMapping
-    public Produtor cadastrar(@RequestBody Produtor produtor) {
-        return produtorRepository.save(produtor);
+    public ResponseEntity<Produtor> cadastrar(@RequestBody Produtor produtor) {
+        Produtor salvo = produtorService.salvar(produtor);
+        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
     }
 
     @PutMapping("/{id}")
-    public Produtor atualizar(@PathVariable Integer id, @RequestBody Produtor produtor) {
-        produtor.setIdProdutor(id);
-        return produtorRepository.save(produtor);
+    public ResponseEntity<Produtor> atualizar(@PathVariable Integer id, @RequestBody Produtor produtor) {
+        return ResponseEntity.ok(produtorService.atualizar(id, produtor));
     }
 
     @DeleteMapping("/{id}")
-    public void excluir(@PathVariable Integer id) {
-        produtorRepository.deleteById(id);
+    public ResponseEntity<Void> excluir(@PathVariable Integer id) {
+        produtorService.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }

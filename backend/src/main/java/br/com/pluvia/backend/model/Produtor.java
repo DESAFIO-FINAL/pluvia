@@ -1,4 +1,6 @@
 package br.com.pluvia.backend.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -19,12 +21,14 @@ public class Produtor {
     @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)//EVITA Q A SENHA VAZE NO GET
     @Column(name = "senha", length = 255, nullable = false)
     private String senha;
 
     @Column(name = "num_tel", length = 15, nullable = false)
     private String numTel;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "produtor", fetch = FetchType.LAZY)
     private List<Propriedade> propriedades = new ArrayList<>();
 

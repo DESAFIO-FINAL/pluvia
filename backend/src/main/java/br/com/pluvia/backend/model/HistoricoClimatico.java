@@ -20,7 +20,7 @@ public class HistoricoClimatico {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_historico")
-    private Integer id;
+    private Long id;
 
     @Column(name = "data_registro", nullable = false)
     private LocalDate dataRegistro;
@@ -40,7 +40,7 @@ public class HistoricoClimatico {
     @Column(name = "umidade_solo", precision = 6, scale = 2)
     private BigDecimal umidadeSolo;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_propriedade", nullable = false)
     private Propriedade propriedade;
 
@@ -50,11 +50,11 @@ public class HistoricoClimatico {
 
     // Getters e Setters
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

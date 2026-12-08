@@ -1,4 +1,5 @@
 package br.com.pluvia.backend.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -21,6 +22,7 @@ public class Cultura {
     @Column(name = "kc_referencia", precision = 4, scale = 2, nullable = false)
     private BigDecimal kcReferencia;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "cultura", fetch = FetchType.LAZY)
     private List<Plantacao> plantacoes = new ArrayList<>();
 

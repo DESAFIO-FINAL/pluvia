@@ -41,6 +41,7 @@ public class PlantacaoService {
     public Plantacao atualizar(Integer id, Plantacao plantacaoAtualizada) {
         Plantacao plantacaoExistente = buscarPorId(id);
 
+        plantacaoExistente.setArea_ocupada_hectares(plantacaoAtualizada.getArea_ocupada_hectares());
         plantacaoExistente.setPropriedade(plantacaoAtualizada.getPropriedade());
         plantacaoExistente.setCultura(plantacaoAtualizada.getCultura());
 

@@ -1,5 +1,6 @@
 package br.com.pluvia.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -35,13 +36,15 @@ public class Propriedade {
     @Column(name = "modulo_fiscal_hectares", nullable = false, precision = 10, scale = 2)
     private BigDecimal moduloFiscalHectares;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_produtor", nullable = false)
     private Produtor produtor;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "propriedade", cascade = CascadeType.ALL)
     private List<Plantacao> plantacoes = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "propriedade", cascade = CascadeType.ALL)
     private List<HistoricoClimatico> historicosClimaticos = new ArrayList<>();
 

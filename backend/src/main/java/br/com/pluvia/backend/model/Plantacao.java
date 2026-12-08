@@ -16,11 +16,11 @@ public class Plantacao {
     @Column(name = "area_ocupada_hectares", nullable = false)
     private BigDecimal area_ocupada_hectares;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_propriedade", nullable = false)
     private Propriedade propriedade;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_cultura", nullable = false)
     private Cultura cultura;
 
