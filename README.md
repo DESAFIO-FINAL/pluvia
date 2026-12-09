@@ -4,7 +4,7 @@
 
 **Site parecido com a nossa ideia:** https://ruralclima.com.br/
 
-**Canva com nossas ideias:** https://canva.link/pluvia
+**Linktree** https://linktree-pluvia.lovable.app
 
 ---
 
