@@ -1,5 +1,6 @@
 package br.com.pluvia.backend.controller;
 
+import br.com.pluvia.backend.dto.ResultadoAnaliseHidricaDTO;
 import br.com.pluvia.backend.model.CalculoHidrico;
 import br.com.pluvia.backend.repository.CalculoHidricoRepository;
 import br.com.pluvia.backend.service.CalculoHidricoService;
@@ -38,11 +39,11 @@ public class CalculoHidricoController {
     }
 
     @PostMapping("/processar")
-    public ResponseEntity<CalculoHidrico> processarCalculo(
+    public ResponseEntity<ResultadoAnaliseHidricaDTO> processarCalculo(
             @RequestParam Integer idPlantacao,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
-        CalculoHidrico resultado = calculoService.calcularEProcessar(idPlantacao, inicio, fim);
+        ResultadoAnaliseHidricaDTO resultado = calculoService.calcularEProcessar(idPlantacao, inicio, fim);
         return ResponseEntity.status(HttpStatus.CREATED).body(resultado);
     }
 

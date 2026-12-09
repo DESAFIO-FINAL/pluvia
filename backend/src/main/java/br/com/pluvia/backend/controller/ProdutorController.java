@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/produtores")
@@ -44,5 +45,14 @@ public class ProdutorController {
     public ResponseEntity<Void> excluir(@PathVariable Integer id) {
         produtorService.deletar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<Produtor> login(@RequestBody Map<String, String> credenciais) {
+        Produtor produtor = produtorService.autenticar(
+                credenciais.get("email"),
+                credenciais.get("senha")
+        );
+        return ResponseEntity.ok(produtor);
     }
 }

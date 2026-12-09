@@ -2,6 +2,7 @@ package br.com.pluvia.backend.controller;
 
 import br.com.pluvia.backend.model.HistoricoClimatico;
 import br.com.pluvia.backend.service.HistoricoClimaticoService;
+import br.com.pluvia.backend.service.OpenMeteoService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +17,27 @@ import java.util.List;
 public class HistoricoClimaticoController {
 
     private final HistoricoClimaticoService historicoService;
+    private final OpenMeteoService openMeteoService;
 
-    public HistoricoClimaticoController(HistoricoClimaticoService historicoService) {
+    public HistoricoClimaticoController(HistoricoClimaticoService historicoService,
+                                        OpenMeteoService openMeteoService) {
         this.historicoService = historicoService;
+        this.openMeteoService = openMeteoService;
+    }
+
+    @PostMapping("/sincronizar/{idPropriedade}")
+    public ResponseEntity<List<HistoricoClimatico>> sincronizarComOpenMeteo(
+            @PathVariable Integer idPropriedade,
+            @RequestParam(defaultValue = "7") int dias) {
+        return ResponseEntity.ok(openMeteoService.sincronizarPrevisao(idPropriedade, dias));
+    }
+
+    @PostMapping("/sincronizar-historico/{idPropriedade}")
+    public ResponseEntity<List<HistoricoClimatico>> sincronizarHistoricoPassado(
+            @PathVariable Integer idPropriedade,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
+        return ResponseEntity.ok(openMeteoService.sincronizarHistoricoPassado(idPropriedade, inicio, fim));
     }
 
     @GetMapping

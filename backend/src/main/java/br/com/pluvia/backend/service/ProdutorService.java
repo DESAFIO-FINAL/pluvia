@@ -48,6 +48,12 @@ public class ProdutorService {
         return produtorRepository.save(produtorExistente);
     }
 
+    //LOGIN AUTENTICAR
+    public Produtor autenticar(String email, String senha) {
+        return produtorRepository.findByEmailAndSenha(email, senha)
+                .orElseThrow(() -> new RuntimeException("E-mail ou senha inválidos."));
+    }
+
     // Deletar um produtor
     @Transactional
     public void deletar(Integer id) {
