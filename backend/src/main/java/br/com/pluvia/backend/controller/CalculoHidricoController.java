@@ -33,9 +33,9 @@ public class CalculoHidricoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<CalculoHidrico> buscarPorId(@PathVariable Long id) {
-        return calculoRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        CalculoHidrico calculo = calculoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cálculo hídrico não encontrado com ID: " + id));
+        return ResponseEntity.ok(calculo);
     }
 
     @PostMapping("/processar")

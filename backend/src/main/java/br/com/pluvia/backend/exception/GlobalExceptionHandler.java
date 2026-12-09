@@ -17,8 +17,18 @@ public class GlobalExceptionHandler {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now().toString());
         body.put("status", 400);
-        body.put("erro", ex.getMessage() != null ? ex.getMessage() : "Erro inesperado na requisição.");
+        body.put("erro", ex.getMessage() != null ? ex.getMessage() : "Requisição inválida.");
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity handleGenericException(Exception ex) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("timestamp", LocalDateTime.now().toString());
+        body.put("status", 500);
+        body.put("erro", ex.getMessage() != null ? ex.getMessage() : "Erro interno no servidor.");
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 }
